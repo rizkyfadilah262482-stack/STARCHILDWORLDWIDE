@@ -112,11 +112,11 @@ nav a,nav button{display:block;padding:12px 0;width:100%;text-align:left;color:v
 const WA='6289529036350';
 /* price: isi angka (contoh 150000); 0 = "Harga: tanya admin" */
 const PRODUCTS=[
- {id:'hitam',name:'STRC - Kaos Star Crazy Hitam',price:0,img:['hitam-depan.jpg','hitam-belakang.jpg']},
- {id:'putih',name:'STRC - Kaos Star Crazy Putih',price:0,img:['putih-depan.jpg','putih-belakang.jpg']},
- {id:'celana',name:'STRC - Celana Baggy Denim SIRC',price:0,img:['celanadepan.jpg','celanabelakang.jpg']},
- {id:'studios-pendek',name:'STRC - Kaos Starchild Studios Putih',price:0,img:['studios-pendek-depan.jpg','studios-pendek-belakang.jpg']},
- {id:'studios-panjang',name:'STRC - Kaos Lengan Panjang Starchild Studios Putih',price:0,img:['studios-panjang-depan.jpg','studios-panjang-belakang.jpg']}
+ {id:'hitam',name:'STRC - Kaos Star Crazy Hitam',price:0,stok:null,sold:0,img:['hitam-depan.jpg','hitam-belakang.jpg']},
+ {id:'putih',name:'STRC - Kaos Star Crazy Putih',price:0,stok:null,sold:0,img:['putih-depan.jpg','putih-belakang.jpg']},
+ {id:'celana',name:'STRC - Celana Baggy Denim SIRC',price:0,stok:null,sold:0,img:['celana-depan.jpg','celana-belakang.jpg']},
+ {id:'studios-pendek',name:'STRC - Kaos Starchild Studios Putih',price:0,stok:null,sold:0,img:['studios-pendek-depan.jpg','studios-pendek-belakang.jpg']},
+ {id:'studios-panjang',name:'STRC - Kaos Lengan Panjang Starchild Studios Putih',price:0,stok:null,sold:0,img:['studios-panjang-depan.jpg','studios-panjang-belakang.jpg']}
 ];
 const SIZES=['S','M','L','XL'];
 const $=s=>document.querySelector(s);
@@ -125,6 +125,7 @@ function load(k,d){try{return JSON.parse(localStorage.getItem(k))??mem[k]??d}cat
 function save(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const rp=n=>n>0?'Rp '+n.toLocaleString('id-ID'):'Harga: tanya admin';
+const info=p=>'Stok: '+(p.stok===null?'tanya admin':p.stok>0?p.stok:'habis')+' • Terjual: '+p.sold;
 const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 const prod=id=>PRODUCTS.find(p=>p.id===id);
 let cart=load('cart',[]).filter(c=>prod(c.id)),favs=load('favs',[]),onlyFav=false,cat='',toastTimer;
@@ -134,7 +135,7 @@ function render(){
  const q=$('#search').value.trim().toLowerCase();
  const list=PRODUCTS.filter(p=>p.name.toLowerCase().includes(q)&&p.name.toLowerCase().includes(cat)&&(!onlyFav||favs.includes(p.id)));
  $('#grid').innerHTML=list.map(p=>`<article class="card"><button class="fav" data-fav="${p.id}" aria-label="Favorit">${favs.includes(p.id)?'♥':'♡'}</button>
- <button class="foto" data-open="${p.id}"><img src="${p.img[0]}" alt="${p.name}"></button><h3>${p.name}</h3><small>${rp(p.price)}</small>
+ <button class="foto" data-open="${p.id}"><img src="${p.img[0]}" alt="${p.name}"></button><h3>${p.name}</h3><small>${rp(p.price)}</small><small>${info(p)}</small>
  <a class="btn" target="_blank" rel="noopener" href="${wa('Halo admin, saya mau beli '+p.name+'. Ukuran: ')}">Beli</a>
  <button class="btn dark" data-open="${p.id}">+ Keranjang</button></article>`).join('');
  $('#empty').hidden=!!list.length;
@@ -148,7 +149,7 @@ $('#close').onclick=()=>$('#dlg').close();
 function detail(id){
  const p=prod(id);
  modal(`<h2>${p.name}</h2><div class="views">${p.img.map((s,i)=>`<img src="${s}" alt="${i?'Belakang':'Depan'}">`).join('')}</div>
- <p class="note">${rp(p.price)}</p>
+ <p class="note">${rp(p.price)}</p><p class="note">${info(p)}</p>
  <div class="chips"><button class="chip on" data-view="0">Depan</button><button class="chip" data-view="1">Belakang</button></div>
  <p class="note">Ukuran</p><div class="sizes">${SIZES.map((s,i)=>`<label><input type="radio" name="size" value="${s}" ${i?'':'checked'}><span>${s}</span></label>`).join('')}</div>
  <div class="step"><button data-q="-1" aria-label="Kurangi">−</button><input class="f" id="qty" type="number" min="1" max="99" value="1" aria-label="Jumlah"><button data-q="1" aria-label="Tambah">+</button></div>
