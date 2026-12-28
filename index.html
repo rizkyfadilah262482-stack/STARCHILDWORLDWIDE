@@ -20,11 +20,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;p
 .ic svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ic b{position:absolute;top:0;right:0;background:var(--navy);color:#fff;font-size:10px;border-radius:9px;padding:1px 5px}
 #search{width:100%;padding:13px 16px;border:0;border-bottom:1px solid #cfe0f5}
-.hero{height:min(135vw,640px);position:relative;overflow:hidden;background:radial-gradient(circle at 50% 55%,#38b6ff,var(--navy) 62%,var(--ink))}
-.hero img{position:absolute;filter:drop-shadow(0 22px 22px #0008)}
-.hero .p{z-index:1;height:66%;right:max(-4%,calc(50% - 330px));bottom:-2%}
-.hero .k{width:min(74%,470px);left:max(-5%,calc(50% - 360px));top:26%}
-.hero h1{position:absolute;left:0;right:0;top:4%;text-align:center;white-space:nowrap;color:#fff;font:700 clamp(58px,19vw,128px)/1.1 'UnifrakturCook',serif;text-shadow:3px 4px 0 var(--ink)}
+.hero{height:min(52.5vw,472px);position:relative;overflow:hidden;background:#2993e7 url(logo-web.jpg) center/contain no-repeat}
 .ticker{overflow:hidden;white-space:nowrap;background:var(--ink);color:#fff;padding:11px 0;font-weight:700;letter-spacing:.04em}
 .ticker span{display:inline-block;animation:jalan 18s linear infinite}
 @keyframes jalan{to{transform:translateX(-50%)}}
@@ -93,7 +89,7 @@ nav a,nav button{display:block;padding:12px 0;width:100%;text-align:left;color:v
 <button class="ic" id="searchBtn" aria-label="Cari"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg></button>
 </header>
 <input id="search" type="search" placeholder="Cari produk..." hidden>
-<section class="hero"><img class="p" src="hero-celana.webp" alt="Celana STRC"><img class="k" src="hero-kaos.webp" alt="Kaos Star Crazy"><h1>Star Crazy</h1></section>
+<section class="hero" role="img" aria-label="STRC"></section>
 <div class="ticker" aria-hidden="true"><span>Too crazy for this world ★ STRC World ★ Too crazy for this world ★ STRC World ★ Too crazy for this world ★ STRC World ★ Too crazy for this world ★ STRC World ★ Too crazy for this world ★ STRC World ★ Too crazy for this world ★ STRC World ★ Too crazy for this world ★ STRC World ★ Too crazy for this world ★ STRC World ★ </span></div>
 <main>
 <h2 id="koleksi">All Collection</h2>
@@ -118,7 +114,9 @@ const WA='6289529036350';
 const PRODUCTS=[
  {id:'hitam',name:'STRC - Kaos Star Crazy Hitam',price:0,img:['hitam-depan.jpg','hitam-belakang.jpg']},
  {id:'putih',name:'STRC - Kaos Star Crazy Putih',price:0,img:['putih-depan.jpg','putih-belakang.jpg']},
- {id:'celana',name:'STRC - Celana Baggy Denim SIRC',price:0,img:['celana-depan.jpg','celana-belakang.jpg']}
+ {id:'celana',name:'STRC - Celana Baggy Denim SIRC',price:0,img:['celana-depan.jpg','celana-belakang.jpg']},
+ {id:'studios-pendek',name:'STRC - Kaos Starchild Studios Putih',price:0,img:['studios-pendek-depan.jpg','studios-pendek-belakang.jpg']},
+ {id:'studios-panjang',name:'STRC - Kaos Lengan Panjang Starchild Studios Putih',price:0,img:['studios-panjang-depan.jpg','studios-panjang-belakang.jpg']}
 ];
 const SIZES=['S','M','L','XL'];
 const $=s=>document.querySelector(s);
